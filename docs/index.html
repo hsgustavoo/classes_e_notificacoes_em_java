@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modelagem Orientada a Objetos & Notificações Multicanal (Java) | Gustavo Henrique (hsgustavoo)</title>
+  <style>
+:root {
+  --floresta: #0F2E2A;
+  --esmeralda: #1F6F5C;
+  --champagne: #C8A86B;
+  --marfim: #F6F1E7;
+  --bg: #F8F5F0;
+  --texto: #263631;
+  --linha: #DDD5C7;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 15px/1.6 'Inter', 'Segoe UI', system-ui, sans-serif; color: var(--texto); background: var(--bg); }
+a { color: var(--esmeralda); }
+.topbar { background: var(--floresta); color: var(--marfim); padding: 14px 24px; border-bottom: 2px solid var(--champagne); }
+.topbar-in { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; }
+.badge-hs { width: 30px; height: 30px; border-radius: 8px; background: var(--esmeralda); color: #fff; display: grid; place-items: center; font-size: 13px; border: 1px solid var(--champagne); }
+.nav-links { display: flex; gap: 14px; font-size: 13.5px; }
+.nav-links a { color: var(--marfim); text-decoration: none; opacity: .9; }
+.nav-links a:hover { color: var(--champagne); opacity: 1; }
+.hero { background: linear-gradient(135deg, #0B221F 0%, #0F2E2A 60%, #164038 100%); color: #fff; padding: 44px 24px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.eyebrow { color: var(--champagne); text-transform: uppercase; letter-spacing: 1.6px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.hero h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin-bottom: 12px; }
+.hero p { max-width: 740px; color: #D7E1DD; font-size: 16px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.pill { background: rgba(31,111,92,.35); border: 1px solid rgba(200,168,107,.45); color: var(--marfim); padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+main { padding: 32px 24px 56px; }
+.card { background: #fff; border: 1px solid var(--linha); border-radius: 16px; padding: 22px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(15,46,42,.05); }
+.card h2 { color: var(--floresta); font-size: 19px; margin-bottom: 12px; }
+.card h3 { color: var(--floresta); font-size: 16px; margin-bottom: 8px; }
+.po-box { background: var(--marfim); border-left: 4px solid var(--champagne); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; }
+.po-box strong { color: var(--floresta); }
+.btn { background: var(--esmeralda); color: #fff; border: 0; border-radius: 999px; padding: 10px 20px; font: 600 14px inherit; cursor: pointer; transition: .2s; text-decoration: none; display: inline-block; }
+.btn:hover { background: var(--floresta); transform: translateY(-1px); }
+.btn.alt { background: var(--champagne); color: var(--floresta); }
+.btn.gh { background: #fff; color: var(--floresta); border: 1px solid var(--linha); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.kpi { background: var(--floresta); color: #fff; border-radius: 14px; padding: 18px; border: 1px solid rgba(200,168,107,.35); }
+.kpi b { display: block; font-size: 26px; color: var(--champagne); margin-top: 4px; }
+.kpi span { font-size: 12.5px; color: #D5E0DC; }
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 10px; font: 14px inherit; background: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--linha); text-align: left; }
+th { background: var(--marfim); color: var(--floresta); font-weight: 700; }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--marfim); color: var(--esmeralda); }
+.tag.hit { background: #DFF5EC; color: #115E48; }
+.tag.miss { background: #FBE9D7; color: #8A4A0F; }
+footer { text-align: center; padding: 24px; color: #5A6B65; font-size: 13px; border-top: 1px solid var(--linha); background: var(--marfim); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="https://www.hsgustavoo.com.br" target="_blank" rel="noopener">
+        <span class="badge-hs">hs.</span> Gustavo Henrique · Vitrine de Projetos
+      </a>
+      <nav class="nav-links">
+        <a href="https://github.com/hsgustavoo/classes_e_notificacoes_em_java" target="_blank" rel="noopener">Ver Repositório</a>
+        <a href="https://www.hsgustavoo.com.br/portfolio.html" target="_blank" rel="noopener">Portfólio Oficial</a>
+        <a href="https://www.linkedin.com/in/hsgustavoo/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Arquitetura de Contratos & Interfaces · ADS UNILAVRAS</div>
+      <h1>Modelagem Orientada a Objetos & Notificações Multicanal (Java)</h1>
+      <p>Modelagem orientada a objetos aplicando interfaces e polimorfismo para envio desacoplado de notificações (E-mail, SMS e Push) e cálculo de formas geométricas.</p>
+      <div class="pills"><span class="pill">Modelagem de Domínio</span><span class="pill">Contratos & Interfaces</span><span class="pill">Notificações Multicanal</span><span class="pill">Java 21 Verificado</span></div>
+    </div>
+  </section>
+  <main>
+    <div class="wrap">
+      <div class="po-box"><strong>Meu papel neste projeto:</strong> Modelei a arquitetura de contratos e fluxos de notificação multicanal (E-mail, SMS e Push) e a hierarquia de domínio, construindo e validando a implementação em Java junto à turma de ADS (UNILAVRAS) e apoio de IA.</div>
+      
+<div class="grid-2">
+  <div class="card">
+    <h2>Motor de Notificações Multicanal (<code>Notificavel.java</code>)</h2>
+    <p style="font-size:13.5px;margin-bottom:12px">Simula exatamente a interface <code>Notificavel</code> e suas 3 implementações Java (<code>Email</code>, <code>SMS</code> e <code>PushNotification</code>).</p>
+    <div style="display:grid;gap:8px;margin-bottom:12px">
+      <select id="n-canal"><option value="E-MAIL">E-mail (Email.java)</option><option value="SMS">SMS (SMS.java)</option><option value="PUSH">Push Notification (PushNotification.java)</option></select>
+      <input id="n-dest" value="lideranca@empresa.com.br" placeholder="Destinatário" />
+      <input id="n-msg" value="Etapa do processo atualizada com sucesso!" placeholder="Mensagem" />
+      <button class="btn" id="n-send">Disparar Notificação</button>
+    </div>
+    <div id="n-out" style="background:#0F2E2A;color:#F6F1E7;border-radius:10px;padding:12px;font:12.5px/1.6 Consolas,monospace;min-height:105px"></div>
+  </div>
+  <div class="card">
+    <h2>Polimorfismo de Formas (<code>FormaGeometrica.java</code>)</h2>
+    <p style="font-size:13.5px;margin-bottom:12px">Simula as classes <code>Circulo</code> e <code>Retangulo</code> herdando o contrato abstrato <code>calcularArea()</code> e <code>desenhar()</code>.</p>
+    <div style="display:grid;gap:8px;margin-bottom:12px">
+      <select id="f-tipo"><option value="circulo">Círculo (Raio)</option><option value="retangulo">Retângulo (Largura × Altura)</option></select>
+      <div style="display:flex;gap:8px">
+        <input id="f-a" type="number" value="5" min="1" placeholder="Raio / Largura" />
+        <input id="f-b" type="number" value="6" min="1" placeholder="Altura" />
+      </div>
+      <button class="btn alt" id="f-calc">Calcular Área</button>
+    </div>
+    <div id="f-out" style="background:#F6F1E7;border-radius:10px;padding:14px;font-weight:600;color:#0F2E2A"></div>
+  </div>
+</div>
+
+    </div>
+  </main>
+  <footer>
+    Projeto arquitetado por <strong>Gustavo Henrique Silva (hsgustavoo)</strong> ·
+    <a href="https://www.hsgustavoo.com.br" target="_blank" rel="noopener">hsgustavoo.com.br</a> ·
+    <a href="https://github.com/hsgustavoo/classes_e_notificacoes_em_java" target="_blank" rel="noopener">github.com/hsgustavoo/classes_e_notificacoes_em_java</a>
+  </footer>
+  <script>
+const nOut = document.getElementById("n-out");
+function sendN() {
+  const c = document.getElementById("n-canal").value;
+  const d = document.getElementById("n-dest").value.trim();
+  const m = document.getElementById("n-msg").value.trim();
+  if (!d || !m) return;
+  nOut.innerHTML = `<div>[${c}] Enviando para ${d}: ${m}<br>[${c}] Notificação recebida! (Destinatário: ${d})</div><hr style="border:0;border-top:1px solid rgba(255,255,255,.12);margin:6px 0">` + nOut.innerHTML;
+}
+document.getElementById("n-send").onclick = sendN;
+sendN();
+
+function calcF() {
+  const t = document.getElementById("f-tipo").value;
+  const a = parseFloat(document.getElementById("f-a").value) || 1;
+  const b = parseFloat(document.getElementById("f-b").value) || 1;
+  document.getElementById("f-b").style.display = t === "circulo" ? "none" : "block";
+  const area = t === "circulo" ? Math.PI * a * a : a * b;
+  document.getElementById("f-out").textContent = t === "circulo"
+    ? `Círculo de raio ${a} → Área calculada: ${area.toFixed(2)} u²`
+    : `Retângulo ${a} × ${b} → Área calculada: ${area.toFixed(2)} u²`;
+}
+document.getElementById("f-tipo").onchange = calcF;
+document.getElementById("f-calc").onclick = calcF;
+calcF();
+</script>
+</body>
+</html>
